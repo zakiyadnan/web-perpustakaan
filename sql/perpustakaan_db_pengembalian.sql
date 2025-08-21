@@ -1,0 +1,58 @@
+CREATE DATABASE  IF NOT EXISTS `perpustakaan_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `perpustakaan_db`;
+-- MySQL dump 10.13  Distrib 8.0.42, for Win64 (x86_64)
+--
+-- Host: localhost    Database: perpustakaan_db
+-- ------------------------------------------------------
+-- Server version	8.0.42
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `pengembalian`
+--
+
+DROP TABLE IF EXISTS `pengembalian`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `pengembalian` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_peminjaman` int DEFAULT NULL,
+  `tanggal_kembali` date DEFAULT NULL,
+  `keterlambatan` int DEFAULT NULL,
+  `denda` int DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_peminjaman` (`id_peminjaman`),
+  CONSTRAINT `pengembalian_ibfk_1` FOREIGN KEY (`id_peminjaman`) REFERENCES `peminjaman` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `pengembalian`
+--
+
+LOCK TABLES `pengembalian` WRITE;
+/*!40000 ALTER TABLE `pengembalian` DISABLE KEYS */;
+INSERT INTO `pengembalian` VALUES (1,9,'2025-07-25',0,0),(2,9,'2025-07-25',0,0),(3,9,'2025-07-25',0,0),(4,9,'2025-07-25',0,0),(5,9,'2025-07-25',0,0),(6,9,'2025-07-25',0,0),(7,9,'2025-07-25',0,0),(8,9,'2025-07-25',0,0),(9,9,'2025-07-25',0,0),(10,9,'2025-07-25',0,0),(11,9,'2025-07-25',0,0),(12,9,'2025-07-25',0,0),(13,9,'2025-07-25',0,0),(14,9,'2025-07-25',0,0),(15,9,'2025-07-25',0,0),(16,9,'2025-07-25',0,0),(17,9,'2025-07-25',0,0),(18,9,'2025-07-25',0,0),(19,9,'2025-07-25',0,0),(20,9,'2025-07-25',0,0),(21,9,'2025-07-25',0,0),(22,9,'2025-07-25',0,0),(23,9,'2025-07-25',0,0),(24,12,'2025-07-25',0,0),(25,45,'2025-07-30',0,0),(26,46,'2025-07-30',0,0),(27,38,'2025-07-31',0,0),(28,37,'2025-07-31',0,0),(29,37,'2025-07-31',0,0),(30,36,'2025-07-31',0,0),(31,35,'2025-07-31',0,0),(32,34,'2025-07-31',0,0),(33,33,'2025-07-31',0,0),(34,32,'2025-07-31',0,0),(35,31,'2025-07-31',0,0),(36,52,'2025-08-01',1715,1715000),(37,53,'2025-08-01',0,0),(38,54,'2025-08-01',24,24000),(39,55,'2025-08-01',2,2000),(40,56,'2025-08-01',7,7000),(41,64,'2025-08-05',0,0),(42,57,'2025-08-05',0,0),(43,58,'2025-08-05',0,0),(44,63,'2025-08-05',2,4500),(45,62,'2025-08-05',2,4500),(46,61,'2025-08-05',2,4500),(47,60,'2025-08-21',18,40500),(48,59,'2025-08-21',18,40500);
+/*!40000 ALTER TABLE `pengembalian` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2025-08-21 13:38:04
